@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" translate="no">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="google" content="notranslate">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>amp</title>
+        <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre.min.css">
+        <link rel="stylesheet" href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css">
+        <!-- OpenLayers -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.8.0/ol.css">
+        <script src="https://cdn.jsdelivr.net/npm/ol@v10.8.0/dist/ol.js"></script>
+        <style>
+<!--
+#map {
+    width: 100%;
+    height: 380px;
+}
+.footer {
+    text-align: center;
+}
+-->
+        </style>
+    </head>
+
+    <body>
+
+        <header class="navbar">
+            <section class="navbar-section">
+                <span class="navbar-brand mr-2">
+                    <span class="text-primary icon icon-apps"></span>
+                    <span class="bg-primary">A</span>bout 
+                    <span class="bg-primary">M</span>y 
+                    <span class="bg-primary">P</span>arents 
+                    <span class="text-primary icon icon-apps"></span>
+                </span>
+            </section>
+        </header>
+
+        <h3>
+            1. Their home addresses 
+        </h3>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>desc.</th>
+                    <th>addr.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        1 
+                    </td>
+                    <td>
+                        Their former home address before they moved to some place which I have never visited 
+                        <br/>
+                        <span class="bg-primary">UPDATE:</span> 
+                        According to 
+                        <a href="doc/yao-oihara-3-4-10.pdf" 
+                           target="_blank" rel="noopener noreferrer">
+                            <span class="icon icon-link"></span> 
+                            the registered information for this property [PDF] 
+                        </a> 
+                        it is likely that they had lived there until they left it in September, 2020. 
+                    </td>
+                    <td>
+                        <span lang="ja" class="lang-ja">
+                            大阪府 八尾市 老原 3丁目4番10 
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        2 
+                    </td>
+                    <td>
+                        The update which my dad has sent to me 
+                    </td>
+                    <td>
+                        <span lang="ja" class="lang-ja">
+                            大阪府 八尾市 東太子 1-5-30 
+                        </span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        3 
+                    </td>
+                    <td>
+                        The one which I have obtained by sending an inquiry to the city which holds the information 
+                    </td>
+                    <td>
+                        <span class="bg-primary">Feb. 28 UPDATE:</span> 
+                        According to 
+                        <a href="doc/hideki.jpg" 
+                           target="_blank" rel="noopener noreferrer">
+                            <span class="icon icon-link"></span> 
+                            this [JPEG image] 
+                        </a> 
+                        it's 
+                        <mark lang="ja" class="lang-ja">
+                            大阪府 八尾市 東太子 1-5-30. 
+                        </mark>
+                        Still I cannot believe this but a close look at the mailbox that appears on Google Street View tells me that it's of Miyajima (<span lang="ja" class="lang-ja" translate="no">宮島</span>) so maybe it's really Miyajima's house. 
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>
+            2. The one which I want you to inspect directly 
+        </h3>
+        <p>
+            As shown above, it's: 
+            <mark>
+                大阪府 八尾市 東太子 1-5-30 
+            </mark> 
+        </p>
+        <p>
+            It should look like this according to Google Maps. 
+            <mark>
+                But I'm highly skeptical that they actually live in this building even though my dad says that he has bought it at a very reasonable price from a real estate agent who is his friend, that it was formerly a delivery station of Asahi Shimbun newspaper company and he converted it into what is suitable for living, etc. So I request you and your family members to check whether my parents really live there or not. 
+            </mark>
+        </p>
+        <figure>
+            <img alt="building" src="img/building.jpg" class="img-responsive">
+        </figure>
+        <p>
+            Map: 
+        </p>
+        <div>
+            <div id="map" class="map"></div>
+        </div>
+        <p>
+            <button class="btn btn-primary" 
+                    onclick="openMap();">
+                <span class="icon icon-location"></span>
+                Open the external map 
+            </button>
+        </p>
+
+        <h3>
+            3. How to identify them 
+        </h3>
+        <p>
+            Please use the following information: 
+        </p>
+        <figure>
+            <img alt="hideki" src="img/hideki.jpg" class="img-responsive">
+            <figcaption>
+                <span class="icon icon-emoji"></span> 
+                Hideki Miyajima (宮島秀樹) ..... my father 
+            </figcaption>
+        </figure>
+        <figure>
+            <img alt="yukiko" src="img/yukiko.jpg" class="img-responsive">
+            <figcaption>
+                <span class="icon icon-emoji"></span> 
+                Yukiko Miyajima (宮島幸子) ..... my stepmother 
+            </figcaption>
+        </figure>
+
+        <script>
+
+const LON_PARENTS = 135.59124;
+const LAT_PARENTS = 34.61642;
+
+const vecSource = new ol.source.Vector();
+const vecLayer = new ol.layer.Vector({
+    source: vecSource, 
+    style: new ol.style.Style({
+        image: new ol.style.Icon({
+            anchor: [0.5, 1], 
+            src: 'img/pin.png'
+        })
+    })
+});
+const map = new ol.Map({
+    layers: [
+        new ol.layer.Tile({
+            source: new ol.source.OSM()
+        })
+    ],
+    target: 'map', 
+    view: new ol.View({
+        center: ol.proj.fromLonLat([LON_PARENTS, LAT_PARENTS]), 
+        zoom: 16
+    })
+});
+map.addLayer(vecLayer);
+
+/* add pin for parents' */
+const pinFeature = new ol.Feature({
+    geometry: new ol.geom.Point(ol.proj.fromLonLat([LON_PARENTS, LAT_PARENTS])),
+});
+vecSource.addFeature(pinFeature);
+
+function openMap() {
+    var url = '';
+
+    url += 'https://www.google.com/maps?q=';
+    url += LAT_PARENTS + ',' + LON_PARENTS;
+    window.open(url);
+}
+
+        </script>
+
+        <footer class="footer">
+            2026 &copy; hirosuke 
+        </footer>
+
+    </body>
+
+</html>
